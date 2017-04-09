@@ -1,5 +1,3 @@
-# Coding standard and convention
-
 ## Changelog
 Date | Version | Description | Author
 --- | --- | --- | ---
