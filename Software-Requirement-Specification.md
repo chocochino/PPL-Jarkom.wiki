@@ -5,10 +5,13 @@ Software Requirement Specification (SRS) for Simple Messenger
 Date | Version | Description | Author
 --- | --- | --- | ---
 April 9th 2017 | 0.1 | Draft for section 2, 4 | Cika Desela
-April 10th 2017 | 0.3 | Draft for section 1 | Livia Lohanda
+April 10th 2017 | 0.2 | Draft for section 1 | Livia Lohanda
 April 10th 2017 | 0.3 | Draft for section 7 | Alvin Callysta
-April 10th 2017 | 0.4 | Additional contents | Livia Lohanda
+April 11th 2017 | 0.4 | Draft for section 3 | Nathania
+April 12th 2017 | 0.5 | Draft for section 5 | Cika Desela
+April 13th 2017 | 0.6 | Additional contents | Livia Lohanda
 
+---
 
 ## 1. Introduction
 
@@ -24,8 +27,10 @@ For more information, please refer to [product function]() and [software product
 - _CSC_: coding standard and conventions
 - _SRS_: software requirement specification
 - Client-server: relationship between client (end-users) and server (provider, admin)
-- _JRE_: Java Runtime Environment. Required to run the program.
-- _JDK_: Java Development Kit. Required in development stage.
+- _JRE_: Java Runtime Environment, required to run the program.
+- _JDK_: Java Development Kit, required in development stage.
+- _GUI_: graphical user interface
+- _Repo_: repository
 
 ### 1.4 Overview
 This SRS will generally describe what and how to develop _Simple Messenger_ application. The document will particularly explains general description, functional and non-functional requirements, constraints and dependencies, interfaces and attributes.
@@ -71,14 +76,23 @@ End-users are expected to have basic competency in using chatting applications a
 ## 3. External Interface Requirement
 
 ### 3.1 User Interface
+Both user and server needs to run with GUI. Information about basic socket programming such as `socket opened` or `socket closed` can be shown in console, but any interaction and input must be done via GUI.
+
+The GUI will be divided in three to four section:
+- Top section  
+  This section includes status bar for both user and system. It shows the connection status of the program, port number and username, and other information needed. User will be able to change their display name here.
+- Middle section  
+  This section contains chatlog and should be the biggest section in the application. Any information regarding to interaction among users and server will be shown here, such as messages and connection/disconnection message.
+- Bottom section  
+  For user's GUI display, this section contains text area to input chat message and send button.
+- Sidebar section  
+  This section contains list of online users.
 
 ### 3.2 Hardware Interface
-- Requires mouse and keyboard as input interface
-- Requires monitor as output reference (min. resolution is 1024 x 768)
-- Requires 512MB of RAM for memory management
+_Simple Messenger_ has no hardware requirement.
 
 ### 3.3 Software Interface
-_Simple Messenger_ use Eclipse (min. Mars) as default IDE and Java 8 for programming language. Any system operating with JRE installed would be able to support the application, while JDK 8u121 is needed in development stage.
+_Simple Messenger_ use Eclipse (min. Mars) as default IDE and Java 8 for programming language. Any system operating with JRE installed will be able to support the application, while JDK 8u121 is needed in development stage.
 
 ### 3.4 Communication Interface
 _Simple Messenger_ implements **socket programming** to enable client-server connection and chatting sessions.
@@ -101,8 +115,10 @@ _Simple Messenger_ implements **socket programming** to enable client-server con
 ## 5. Other Requirements
 
 ### 5.1 Performance Requirements
+_Simple Messenger_ tries to accommodate all client's specification. As long as the minimum requirements are fulfilled, the application will run smoothly. Also, a user will be able to connect with more than one server, according to the inputted port number (this does not mean a user can connect to many server at the same time, instead they can choose which server to connect by entering the server's port number). A server will also be able to connect with more than one client at the same time to enable client's group chat in the application.
 
 ### 5.2 Operational Requirements
+Since _Simple Messenger_ in user's perspective is going to facillitate users to communicate with each other, _Simple Messenger_ will become a medium for users to be connected with others by message sent by a user. This user must be connected to the server via the chosen port. 
 
 ---
 
